@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vier-Kerzen-Rätselpäckchen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{ /* one dark world: a parcel under the tree by candlelight. Fat parcel-label display face, typewriter for everything read. Single column, four candles as the progress meter. */
+  --fir:#0e261f; --fir-2:#17382d; --paper:#f1e7d0; --paper-ink:#23190f; --ribbon:#c43d36; --gold:#e8b74f; --muted:#94ab9f;
+  --display:"Abril Fatface","Georgia","Times New Roman",serif; --body:"Courier Prime","Courier New",monospace;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fir);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:28px 16px 64px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.02}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:12px;border-bottom:2px dashed var(--fir-2);padding-bottom:22px}
+.top small{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.top h1{font-size:clamp(40px,12vw,68px)}
+.top h1 em{font-style:normal;color:var(--ribbon)}
+.candles{display:flex;gap:22px;align-items:flex-end;height:78px;padding-left:4px}
+.candles i{position:relative;width:18px;height:46px;background:var(--ribbon);border-radius:2px}
+.candles i::before{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:6px;margin-left:-1px;background:var(--paper-ink)}
+.candles i.open::after{content:"";position:absolute;bottom:calc(100% + 3px);left:50%;width:12px;height:20px;margin-left:-6px;background:var(--gold);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 16px 5px #e8b74f77;animation:flick 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(-3deg)}}
+</style>
+<header class="top">
+  <small>Für dich · erst lösen, dann auspacken</small>
+  <h1>Vier Kerzen, <em>ein</em> Päckchen</h1>
+  <div class="candles" id="seals" aria-label="Kerzen, die schon brennen"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<style>
+.note{background:var(--paper);color:var(--paper-ink);padding:22px 20px 16px 26px;transform:rotate(-1.2deg);box-shadow:0 10px 24px #0008;position:relative;border-radius:2px}
+.note::before{content:"";position:absolute;top:12px;left:10px;width:9px;height:9px;border-radius:50%;background:var(--fir);box-shadow:0 0 0 2px var(--ribbon)}
+.note p{margin:0 0 6px;padding-left:1.2em;text-indent:-1.2em}
+.note .sig{text-align:right;margin-top:10px;font-style:italic}
+</style>
+<section class="note" aria-label="Anhänger am Päckchen">
+  <p>Lieber Meisterdetektiv,</p>
+  <p>ich hab dir was eingepackt. Für uns zwei.</p>
+  <p>Chaos haben die Wichtel leider auch hinterlassen.</p>
+  <p>Hol es dir trotzdem.</p>
+  <p>Tipps gibt's, wenn du nett fragst.</p>
+  <p class="sig">L.</p>
+</section>
+
+<style>
+.lock{background:var(--fir-2);border-left:6px solid var(--ribbon);padding:18px 16px;display:flex;flex-direction:column;gap:14px;transition:border-color .4s}
+.lock.open{border-left-color:var(--gold)}
+.lock header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lock h2{font-size:28px}
+.lock header{align-items:flex-end}
+.kz{position:relative;flex:none;width:12px;height:26px;margin-right:6px;background:var(--ribbon);border-radius:2px}
+.kz::before{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:5px;margin-left:-1px;background:var(--paper-ink)}
+.lock.open .kz::after{content:"";position:absolute;bottom:calc(100% + 2px);left:50%;width:9px;height:15px;margin-left:-4.5px;background:var(--gold);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 12px 4px #e8b74f77;animation:flick 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.lock p{margin:0}
+.lock form{display:flex;gap:8px}
+.lock input{flex:1;min-width:0;font:inherit;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--fir);color:var(--paper);border:1px solid var(--muted);padding:10px 12px;border-radius:0}
+.lock button{font-family:var(--display);font-size:18px;background:var(--paper);color:var(--paper-ink);border:0;padding:0 16px;cursor:pointer}
+.lock button:active{transform:translateY(1px)}
+.lock.open input{border-color:var(--gold);color:var(--gold)}
+.lock.open button{display:none}
+.msg{min-height:1.5em;color:var(--muted);font-size:14px}
+.lock.open .msg{color:var(--gold)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;text-decoration:underline dotted}
+details p{margin-top:8px}
+.log{border-collapse:collapse;font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;letter-spacing:.3em}
+.log td{padding:3px 18px 3px 0}
+.log td+td{letter-spacing:.1em;color:var(--gold)}
+ol.wit{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:8px}
+.sing{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px -1.6em;align-items:flex-start}
+.sing>button{font-family:var(--body);font-size:16px;font-weight:700;padding:8px 14px}
+.lock>.sing{margin-left:0}
+.bells{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;width:100%;max-width:420px;padding:6px 0 10px}
+.bells button{position:relative;aspect-ratio:1/1.05;padding:0;border:0;cursor:pointer;background:var(--gold);color:var(--paper-ink);border-radius:50% 50% 14% 14%/72% 72% 14% 14%;font-family:var(--display);font-size:26px;display:flex;align-items:center;justify-content:center;transform-origin:50% 0}
+.bells button::after{content:"";position:absolute;bottom:-8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ribbon)}
+.bells button.ring{animation:ring .45s ease-out}
+@keyframes ring{20%{transform:rotate(9deg)}50%{transform:rotate(-7deg)}80%{transform:rotate(3deg)}}
+.lock.open .bells button{display:flex}
+.ms{display:block;width:100%;max-width:300px;height:auto;margin:6px 0}
+.ms line{stroke:var(--paper);stroke-width:4;stroke-linecap:round}
+.ms circle{fill:var(--ribbon)}
+.poly{display:flex;flex-wrap:wrap;gap:6px 10px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+</style>
+
+<section class="lock" data-i="0">
+  <header><h2>Erste Kerze</h2><i class="kz" role="img" aria-label="Kerze aus"></i></header>
+  <p>Der Wichtelchor hat geübt. Hör dir an, was er spielt, und läute es auf den Glocken nach.</p>
+  <div class="sing">
+    <button type="button" id="play">▶ Anhören</button>
+    <div class="bells" id="bells" aria-label="Acht Glocken ohne Beschriftung"></div>
+  </div>
+  <div class="msg" id="bellmsg" role="status">Ton an! Die Glocken hängen leider nicht der Reihe nach.</div>
+  <form><input id="a0" autocomplete="off" autocapitalize="characters" aria-label="Antwort für die erste Kerze" placeholder="Wort"><button>Anzünden</button></form>
+  <div class="msg" role="status"></div>
+  <details><summary>Kleiner Tipp</summary><p>Tipps gibt's nur bei mir. Ruf an und erzähl mir, welches Lied dir gerade nicht aus dem Kopf geht.</p></details>
+</section>
+
+<section class="lock" data-i="1">
+  <header><h2>Zweite Kerze</h2><i class="kz" role="img" aria-label="Kerze aus"></i></header>
+  <p>Fünf Wichtel wurden der Reihe nach befragt. Leider redet keiner von ihnen Klartext.</p>
+  <ol class="wit">
+    <li>Der Bergmann gräbt ihn, der Bäcker bäckt ihn (7)</li>
+    <li>Wird am 6. Dezember gefüllt und sonst nur getragen (7)</li>
+    <li>Nadelbaum, den auch der Zahnarzt kennt (6)</li>
+    <li>Das dritte Mitbringsel aus dem Morgenland, das niemand buchstabieren kann (6)</li>
+    <li>Vier Sonntage Anlauf (6)</li>
+  </ol>
+  <p>Der erste Wichtel kommt sofort zur Sache, jeder weitere braucht einen Schritt länger. Zusammen verraten sie, was ganz nach oben gehört.</p>
+  <form><input id="a1" autocomplete="off" autocapitalize="characters" aria-label="Antwort für die zweite Kerze" placeholder="Wort"><button>Anzünden</button></form>
+  <div class="msg" role="status"></div>
+  <details><summary>Kleiner Tipp</summary><p>Tipps gibt's nur bei mir. Ruf an und erzähl mir einen Witz. Schlechte zählen doppelt.</p></details>
+</section>
+
+<section class="lock" data-i="2">
+  <header><h2>Dritte Kerze</h2><i class="kz" role="img" aria-label="Kerze aus"></i></header>
+  <p>Ohne Streichhölzer keine Kerze. Die Wichtel haben damit vier Rechnungen gelegt, zwei römisch, zwei digital, und alle vier sind falsch.</p>
+  <p>In jeder darfst du genau ein Streichholz umlegen, dann stimmt sie. Das Gleichheitszeichen bleibt, wie es ist.</p>
+  <ol class="wit">
+    <li><svg class="ms" viewBox="0 0 300 60" role="img" aria-label="Streichhölzer: II plus III gleich VII"><line x1="10" y1="8" x2="10" y2="52"/><circle cx="10" cy="8" r="4"/><line x1="26" y1="8" x2="26" y2="52"/><circle cx="26" cy="8" r="4"/><line x1="50" y1="30" x2="94" y2="30"/><circle cx="50" cy="30" r="4"/><line x1="72" y1="8" x2="72" y2="52"/><circle cx="72" cy="8" r="4"/><line x1="114" y1="8" x2="114" y2="52"/><circle cx="114" cy="8" r="4"/><line x1="130" y1="8" x2="130" y2="52"/><circle cx="130" cy="8" r="4"/><line x1="146" y1="8" x2="146" y2="52"/><circle cx="146" cy="8" r="4"/><line x1="170" y1="22" x2="214" y2="22"/><circle cx="170" cy="22" r="4"/><line x1="170" y1="38" x2="214" y2="38"/><circle cx="170" cy="38" r="4"/><line x1="232" y1="8" x2="244" y2="52"/><circle cx="232" cy="8" r="4"/><line x1="256" y1="8" x2="244" y2="52"/><circle cx="256" cy="8" r="4"/><line x1="270" y1="8" x2="270" y2="52"/><circle cx="270" cy="8" r="4"/><line x1="286" y1="8" x2="286" y2="52"/><circle cx="286" cy="8" r="4"/></svg></li>
+    <li><svg class="ms" viewBox="0 0 324 60" role="img" aria-label="Streichhölzer: VIII plus IV gleich V"><line x1="8" y1="8" x2="20" y2="52"/><circle cx="8" cy="8" r="4"/><line x1="32" y1="8" x2="20" y2="52"/><circle cx="32" cy="8" r="4"/><line x1="46" y1="8" x2="46" y2="52"/><circle cx="46" cy="8" r="4"/><line x1="62" y1="8" x2="62" y2="52"/><circle cx="62" cy="8" r="4"/><line x1="78" y1="8" x2="78" y2="52"/><circle cx="78" cy="8" r="4"/><line x1="102" y1="30" x2="146" y2="30"/><circle cx="102" cy="30" r="4"/><line x1="124" y1="8" x2="124" y2="52"/><circle cx="124" cy="8" r="4"/><line x1="166" y1="8" x2="166" y2="52"/><circle cx="166" cy="8" r="4"/><line x1="180" y1="8" x2="192" y2="52"/><circle cx="180" cy="8" r="4"/><line x1="204" y1="8" x2="192" y2="52"/><circle cx="204" cy="8" r="4"/><line x1="226" y1="22" x2="270" y2="22"/><circle cx="226" cy="22" r="4"/><line x1="226" y1="38" x2="270" y2="38"/><circle cx="226" cy="38" r="4"/><line x1="288" y1="8" x2="300" y2="52"/><circle cx="288" cy="8" r="4"/><line x1="312" y1="8" x2="300" y2="52"/><circle cx="312" cy="8" r="4"/></svg></li>
+    <li><svg class="ms" viewBox="0 0 210 60" role="img" aria-label="Streichhölzer als Digitalziffern: 6 plus 4 gleich 3"><line x1="11" y1="8" x2="29" y2="8"/><circle cx="11" cy="8" r="3"/><line x1="32" y1="33" x2="32" y2="49"/><circle cx="32" cy="33" r="3"/><line x1="11" y1="52" x2="29" y2="52"/><circle cx="11" cy="52" r="3"/><line x1="8" y1="33" x2="8" y2="49"/><circle cx="8" cy="33" r="3"/><line x1="8" y1="11" x2="8" y2="27"/><circle cx="8" cy="11" r="3"/><line x1="11" y1="30" x2="29" y2="30"/><circle cx="11" cy="30" r="3"/><line x1="52" y1="30" x2="76" y2="30"/><circle cx="52" cy="30" r="3"/><line x1="64" y1="18" x2="64" y2="42"/><circle cx="64" cy="18" r="3"/><line x1="118" y1="11" x2="118" y2="27"/><circle cx="118" cy="11" r="3"/><line x1="118" y1="33" x2="118" y2="49"/><circle cx="118" cy="33" r="3"/><line x1="94" y1="11" x2="94" y2="27"/><circle cx="94" cy="11" r="3"/><line x1="97" y1="30" x2="115" y2="30"/><circle cx="97" cy="30" r="3"/><line x1="138" y1="24" x2="162" y2="24"/><circle cx="138" cy="24" r="3"/><line x1="138" y1="36" x2="162" y2="36"/><circle cx="138" cy="36" r="3"/><line x1="183" y1="8" x2="201" y2="8"/><circle cx="183" cy="8" r="3"/><line x1="204" y1="11" x2="204" y2="27"/><circle cx="204" cy="11" r="3"/><line x1="204" y1="33" x2="204" y2="49"/><circle cx="204" cy="33" r="3"/><line x1="183" y1="52" x2="201" y2="52"/><circle cx="183" cy="52" r="3"/><line x1="183" y1="30" x2="201" y2="30"/><circle cx="183" cy="30" r="3"/></svg></li>
+    <li><svg class="ms" viewBox="0 0 210 60" role="img" aria-label="Streichhölzer als Digitalziffern: 3 minus 8 gleich 7"><line x1="11" y1="8" x2="29" y2="8"/><circle cx="11" cy="8" r="3"/><line x1="32" y1="11" x2="32" y2="27"/><circle cx="32" cy="11" r="3"/><line x1="32" y1="33" x2="32" y2="49"/><circle cx="32" cy="33" r="3"/><line x1="11" y1="52" x2="29" y2="52"/><circle cx="11" cy="52" r="3"/><line x1="11" y1="30" x2="29" y2="30"/><circle cx="11" cy="30" r="3"/><line x1="52" y1="30" x2="76" y2="30"/><circle cx="52" cy="30" r="3"/><line x1="97" y1="8" x2="115" y2="8"/><circle cx="97" cy="8" r="3"/><line x1="118" y1="11" x2="118" y2="27"/><circle cx="118" cy="11" r="3"/><line x1="118" y1="33" x2="118" y2="49"/><circle cx="118" cy="33" r="3"/><line x1="97" y1="52" x2="115" y2="52"/><circle cx="97" cy="52" r="3"/><line x1="94" y1="33" x2="94" y2="49"/><circle cx="94" cy="33" r="3"/><line x1="94" y1="11" x2="94" y2="27"/><circle cx="94" cy="11" r="3"/><line x1="97" y1="30" x2="115" y2="30"/><circle cx="97" cy="30" r="3"/><line x1="138" y1="24" x2="162" y2="24"/><circle cx="138" cy="24" r="3"/><line x1="138" y1="36" x2="162" y2="36"/><circle cx="138" cy="36" r="3"/><line x1="183" y1="8" x2="201" y2="8"/><circle cx="183" cy="8" r="3"/><line x1="204" y1="11" x2="204" y2="27"/><circle cx="204" cy="11" r="3"/><line x1="204" y1="33" x2="204" y2="49"/><circle cx="204" cy="33" r="3"/></svg></li>
+  </ol>
+  <p>Was danach jeweils rechts steht, ergibt der Reihe nach den Code. Mit echten Streichhölzern geht's leichter.</p>
+  <form><input id="a2" inputmode="numeric" autocomplete="off" aria-label="Antwort für die dritte Kerze" placeholder="Code"><button>Anzünden</button></form>
+  <div class="msg" role="status"></div>
+  <details><summary>Kleiner Tipp</summary><p>Tipps gibt's nur bei mir. Ruf an und erzähl mir etwas Spannendes :)</p></details>
+</section>
+
+<section class="lock" data-i="3">
+  <header><h2>Vierte Kerze</h2><i class="kz" role="img" aria-label="Kerze aus"></i></header>
+  <p>Aller Anfang ist schwer. Hier ist er Teil der Lösung.</p>
+  <form><input id="a3" autocomplete="off" autocapitalize="characters" aria-label="Antwort für die vierte Kerze" placeholder="Wort"><button>Anzünden</button></form>
+  <div class="msg" role="status"></div>
+  <details><summary>Kleiner Tipp</summary><p>Tipps gibt's nur bei mir. Ruf an und erzähl mir, worauf du dich gerade freust.</p></details>
+</section>
+
+<style>
+.box{border:2px dashed var(--muted);padding:26px 18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.box h2{font-size:36px}
+.box p{margin:0;max-width:60ch}
+.box.open{border:0;background:var(--paper);color:var(--paper-ink);box-shadow:0 14px 30px #0009;animation:lift .7s ease-out;border-top:10px solid var(--ribbon)}
+@keyframes lift{from{transform:translateY(18px) rotate(-1deg);opacity:.2}}
+.box.open h2{color:var(--ribbon)}
+.box a{color:var(--paper-ink);font-weight:700}
+.box ul{margin:0;padding-left:1.2em}
+.box .next{font-family:var(--display);font-size:25px;line-height:1.1;border-top:2px solid var(--paper-ink);padding-top:12px;width:100%}
+</style>
+<section class="box" id="box" aria-live="polite">
+  <h2>Päckchen zu</h2>
+  <p id="boxmsg">Das Päckchen geht erst auf, wenn alle vier Kerzen brennen. Bis dahin bleibt der Inhalt verschlüsselt.</p>
+</section>
+
+</main>
+<script>
+function sha256(bytes){const K=[];let n=2,i=0;const fr=x=>((x-Math.floor(x))*4294967296)>>>0;const H=[];while(i<64){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break}if(p){if(i<8)H[i]=fr(Math.sqrt(n));K[i++]=fr(Math.cbrt(n))}n++}
+const l=bytes.length,m=new Uint8Array(((l+9+63)>>6)<<6);m.set(bytes);m[l]=128;const dv=new DataView(m.buffer);dv.setUint32(m.length-4,l*8);dv.setUint32(m.length-8,Math.floor(l/536870912));
+const w=new Uint32Array(64),r=(x,s)=>(x>>>s)|(x<<(32-s));
+for(let o=0;o<m.length;o+=64){for(let t=0;t<16;t++)w[t]=dv.getUint32(o+t*4);for(let t=16;t<64;t++){const a=w[t-15],b=w[t-2];w[t]=(w[t-16]+(r(a,7)^r(a,18)^(a>>>3))+w[t-7]+(r(b,17)^r(b,19)^(b>>>10)))>>>0}
+let[a,b,c,d,e,f,g,h]=H;for(let t=0;t<64;t++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[t]+w[t])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0}
+H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0}
+const out=new Uint8Array(32);H.forEach((v,j)=>new DataView(out.buffer).setUint32(j*4,v));return out}
+const enc=s=>new TextEncoder().encode(s);const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+function xorStream(data,key){const out=new Uint8Array(data.length);for(let j=0;j*32<data.length;j++){const ks=sha256(enc(key+'#'+j));for(let k=0;k<32&&j*32+k<data.length;k++)out[j*32+k]=data[j*32+k]^ks[k]}return out}
+
+const HS=["4be1f9ec514820f5204ca7443fa1f5e00771e458a9a70b80594d88d6d315493e","cdd7218539bcbc59a5a1c7a658c1a5af4cf0a548a9330b5a606d75e53342d4d2","11c061439a616601385c02605e99ffd4abdfe847fdd296026ec6e5b358702905","57285ccc18ecfa41fe22de82b0fbb11028cf66301e0afe183940614957cf0bef"],CHK="9f42d0e873a7fdab103719f3e4aa8d03ed7354a4ad520ec86cb511dbc7609fae",CT="GUKE/OoO0+mfkBqSBr2Da7YW0IknMifnsgFVi/bpEKfC8SPl+G2oIpbhfdWJZXX/C9fLGvH66NK6aS7K87LilIf5qGgBUkoLndpYGPcHHZtpPggLXgU2o9ekXEvyRtjHPn+iVlxqCSrfPNKNFDecQ6MCa7EpBLKEbXarMNTvwSvE5KMvo8knROP9Lw6HXw/uNIl2nqodwlYsdZ3dgkko7NzDjJ1KH0I0qRqgcr1SAtd1v6BTUsyn3Bpw/e1ZId7lF39YtyupFq+74UxdpfiBPbXeKGLGMzU+eFu4uWurhMz5n/pAfywb6q/a9HQvhfcEj4O3qRae1MbZopOoOWNhOW3Xu/8/XS9uusO2xyyffQOrU/mxXtQs5nAZDEQ/fA9SSiFzrYkSp70MZZ9yh6VCG+MZXFNLZf7xIqA106m4SEI3Il7hY/LPpmXKEIiz836SwVVWnoARCKqc4y2cAh89qCiER5PXDiqRftO8pkFrkpi67ry2PKNDwLuWb/DrdRRb/cUFFdMOAEb9YTlrHsYvB6S+0iBqgEBMa9OHbxykLF8ZUw0xlNSnpMI0v5zxSNcKx85sPZUYWkMg6Hp6wp1uheDxCTefTINMIVl4Nz5yN2PAAu3kFncbBQEh7bW7T0+kWUQcJ7fs8dNiQ7Pbq9yQS/XSdT6dy4G5LIuNt6H7SLfThIsT4G/dubVIxeNP2axn396S/QlwYYt2Oaw1Gqnn3+MXs690A939Rad0b5At5ZgVbKUKwZt2GewAI3OHxrQo9wKZjxNEeQPv3hOGz5esQmoEZVY+ARHeSU9o8Mmb4Rr88D/CTjWKFskbfWaDhIXrgrwFaGkZlaXKLMVuok3qAOI5UE4tyh01ssAz20UudmzrS1f6bbMza78hau5K0XPN7qo+w+QyHUMl1cNl319uCo1o",SALT="kerze-9d2m:",KEY="vier-kerzen-v1";
+const WRONG=["Die Kerze bleibt aus.","Bleibt dunkel.","Der Docht will nicht.","Kein Funke."];
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const locks=[...document.querySelectorAll(".lock")],answers=[null,null,null,null];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(answers))}catch(e){}}
+function mark(i,a,quiet){answers[i]=a;const l=locks[i];l.classList.add("open");l.querySelector(".kz").setAttribute("aria-label","Kerze brennt");const inp=l.querySelector("input");inp.value=a;inp.readOnly=true;l.querySelector(".msg").textContent="Brennt!";document.getElementById("seals").children[i].classList.add("open");if(i===0)showLetters();if(!quiet)save();if(answers.every(Boolean))openBox()}
+function check(i,v){const a=norm(v);return a&&hex(sha256(enc(SALT+i+":"+a)))===HS[i]?a:null}
+locks.forEach((l,i)=>{let n=0;l.querySelector("form").addEventListener("submit",e=>{e.preventDefault();if(answers[i])return;const a=check(i,l.querySelector("input").value);if(a)mark(i,a);else{l.querySelector(".msg").textContent=WRONG[n++%WRONG.length];l.classList.remove("shake");void l.offsetWidth;l.classList.add("shake")}})});
+const BELL=[349.23,523.25,293.66,440,261.63,392,493.88,329.63],LET="INRASPTE",MEL=[5,3,5,0,7,2],DUR=[.75,.25,.5,.5,1,1];let ac,hist=[],stage=0;
+function ding(f,t){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const s=ac.currentTime+(t||0);[[1,.32,1.3],[2,.16,.9],[3,.08,.5],[4.2,.04,.3]].forEach(([m,v,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f*2*m;g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.0005,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.05)})}catch(e){}}
+function showLetters(){stage=1;document.querySelectorAll("#bells button").forEach((b,i)=>b.textContent=LET[i])}
+(function(){const k=document.getElementById("bells"),inp=document.getElementById("a0"),msg=document.getElementById("bellmsg");BELL.forEach((f,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Glocke "+(i+1));b.addEventListener("click",()=>{ding(f);b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring");if(answers[0])return;if(stage===0){hist.push(i);hist=hist.slice(-6);if(hist.join()===MEL.join()){showLetters();inp.value="";msg.textContent="Genau das war's. Auf den Glocken steht jetzt etwas. Läute die Melodie noch einmal."}}else{inp.value=(inp.value+LET[i]).slice(-6);const a=check(0,inp.value);if(a)mark(0,a)}});k.append(b)});
+document.getElementById("play").addEventListener("click",()=>{let t=0;MEL.forEach((n,j)=>{ding(BELL[n],t);t+=DUR[j]*.62})})})();
+function el(t,txt,cls){const e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+function openBox(){const key=answers.join("|");if(hex(sha256(enc("ok|"+key)))!==CHK)return;const raw=Uint8Array.from(atob(CT),c=>c.charCodeAt(0));const d=JSON.parse(new TextDecoder().decode(xorStream(raw,key)));const b=document.getElementById("box");b.textContent="";b.classList.add("open");b.append(el("h2",d.h));d.p.forEach(t=>b.append(el("p",t)));const ul=el("ul");d.links.forEach(([t,u])=>{const li=el("li"),a=el("a",t);a.href=u;a.target="_blank";a.rel="noopener";li.append(a);ul.append(li)});b.append(ul,el("p",d.n,"next"))}
+function start(st){let saved=st&&st.answers;if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}(saved||[]).forEach((v,i)=>{if(v&&i<4&&check(i,v))mark(i,norm(v),true)})}
+start({});
+</script>
+</body>
+</html>
